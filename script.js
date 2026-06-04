@@ -359,14 +359,14 @@ function renderReviewList() {
         item.innerHTML = `
             <div class="review-q-header">
                 <span class="review-q-num">Q${idx + 1}</span>
-                <span class="review-q-text">${q.question}</span>
+                <span class="review-q-text">${escapeHTML(q.question)}</span>
                 <span class="review-status-tag ${statusTagClass}">${statusText}</span>
             </div>
             <div class="review-options">
-                <div class="review-opt ${optAClass}">A) ${q.optionA}</div>
-                <div class="review-opt ${optBClass}">B) ${q.optionB}</div>
-                <div class="review-opt ${optCClass}">C) ${q.optionC}</div>
-                <div class="review-opt ${optDClass}">D) ${q.optionD}</div>
+                <div class="review-opt ${optAClass}">A) ${escapeHTML(q.optionA)}</div>
+                <div class="review-opt ${optBClass}">B) ${escapeHTML(q.optionB)}</div>
+                <div class="review-opt ${optCClass}">C) ${escapeHTML(q.optionC)}</div>
+                <div class="review-opt ${optDClass}">D) ${escapeHTML(q.optionD)}</div>
             </div>
         `;
         

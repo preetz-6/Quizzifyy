@@ -147,10 +147,12 @@ void serve404(SOCKET clientSocket) {
 }
 
 int main() {
+    int iResult = 0;
+
 #ifdef _WIN32
     // Initialize Winsock
     WSADATA wsaData;
-    int iResult = WSAStartup(MAKEWORD(2, 2), &wsaData);
+    iResult = WSAStartup(MAKEWORD(2, 2), &wsaData);
     if (iResult != 0) {
         std::cerr << "[Error] WSAStartup failed: " << iResult << "\n";
         return 1;

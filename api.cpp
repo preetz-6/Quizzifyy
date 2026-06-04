@@ -149,8 +149,8 @@ std::string APIClient::extractJSONValue(const std::string& json, const std::stri
                 endPosOut = valStart;
                 return "";
             }
-            // Check if it's escaped
-            if (json[quotePos - 1] == '\\') {
+            // Check if it's escaped (guard against quotePos == 0)
+            if (quotePos > 0 && json[quotePos - 1] == '\\') {
                 searchPos = quotePos + 1;
             } else {
                 endPosOut = quotePos + 1;
@@ -192,12 +192,12 @@ std::string APIClient::extractJSONValue(const std::string& json, const std::stri
     }
 }
 
-// Parses a JSON response from Anthropic Claude API manually without any external dependencies.
-// The response structure is: {"id":"...", "content":[{"type":"text", "text":"[ { ...JSON array... } ]"}], ...}
+// Parses a JSON response from the Gemini API manually without any external dependencies.
+// The response structure contains a "text" field nested inside "candidates" -> "content" -> "parts".
 std::vector<Question> APIClient::parseJSONResponse(const std::string& jsonResponse, const std::string& topic, const std::string& difficulty) {
     std::vector<Question> questions;
 
-    // 1. First, we need to extract the "text" field content inside the "content" array of the Anthropic response.
+    // 1. First, we need to extract the "text" field content from the Gemini API response.
     size_t dummy;
     std::string modelText = extractJSONValue(jsonResponse, "text", 0, dummy);
     
@@ -205,7 +205,7 @@ std::vector<Question> APIClient::parseJSONResponse(const std::string& jsonRespon
     // (e.g. if the api returns error or clean array directly)
     std::string jsonPayload = modelText.empty() ? jsonResponse : modelText;
 
-    // Remove markdown json wrappers if Claude added them in the text
+    // Remove markdown json wrappers if the LLM added them in the text
     size_t markdownStart = jsonPayload.find("```json");
     if (markdownStart != std::string::npos) {
         size_t codeStart = markdownStart + 7;
