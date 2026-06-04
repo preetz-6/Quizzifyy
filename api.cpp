@@ -48,6 +48,7 @@ std::vector<Question> APIClient::getQuestions(const std::string& topic, const st
                        + "  - \"optionC\": option C text\n"
                        + "  - \"optionD\": option D text\n"
                        + "  - \"correctOption\": correct option letter (either \"A\", \"B\", \"C\", or \"D\")\n"
+                       + "  - \"explanation\": a brief 1-2 sentence explanation of why the correct answer is correct, with an interesting fact if possible\n"
                        + "Ensure the JSON is well-formed.";
 
     std::cout << "\n[System] Connecting to Gemini API to generate custom quiz questions...\n";
@@ -286,6 +287,10 @@ std::vector<Question> APIClient::parseJSONResponse(const std::string& jsonRespon
         q.correctOption = correctChar;
         q.topic = topic;
         q.difficulty = difficulty;
+
+        // Parse optional explanation
+        std::string explanation = extractJSONValue(objJSON, "explanation", 0, temp);
+        q.explanation = Utils::trim(explanation);
 
         questions.push_back(q);
     }

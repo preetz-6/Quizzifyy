@@ -51,7 +51,8 @@ std::string questionsToJSON(const std::vector<Question>& questions) {
         json += "\"optionD\":\"" + escapeJSONString(q.optionD) + "\",";
         json += "\"correctOption\":\"" + std::string(1, q.correctOption) + "\",";
         json += "\"topic\":\"" + escapeJSONString(q.topic) + "\",";
-        json += "\"difficulty\":\"" + escapeJSONString(q.difficulty) + "\"";
+        json += "\"difficulty\":\"" + escapeJSONString(q.difficulty) + "\",";
+        json += "\"explanation\":\"" + escapeJSONString(q.explanation) + "\"";
         json += "}";
         if (i + 1 < questions.size()) {
             json += ",";

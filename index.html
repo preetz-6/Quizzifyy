@@ -22,10 +22,7 @@
                 <i class="fa-solid fa-brain-circuit logo-icon"></i>
                 <span class="logo-text">Quizzify<span class="logo-dot">.</span></span>
             </div>
-            <div class="status-indicator" id="statusIndicator">
-                <span class="status-dot pulsing"></span>
-                <span class="status-text">Server Online</span>
-            </div>
+
         </header>
 
         <main class="main-content">
@@ -34,7 +31,7 @@
                 <div class="glass-card welcome-card">
                     <div class="card-header">
                         <h1>Test Your Knowledge</h1>
-                        <p class="subtitle">Custom, AI-generated questions powered by Google Gemini</p>
+                        <p class="subtitle">Custom, AI-generated questions to test your knowledge</p>
                     </div>
 
                     <!-- SETUP FORM -->
@@ -42,7 +39,7 @@
                         <div class="setup-form">
                             <!-- Player Info Group -->
                             <div class="input-group">
-                                <label for="playerName"><i class="fa-solid fa-user-astronaut"></i> Player Name</label>
+                                <label for="playerName"><i class="fa-solid fa-user-astronaut"></i> User Name</label>
                                 <input type="text" id="playerName" placeholder="Enter your name" autocomplete="off" value="Explorer">
                             </div>
 
@@ -146,6 +143,15 @@
                             <span class="option-content">Option D</span>
                             <span class="option-feedback"><i class="fa-solid"></i></span>
                         </button>
+                    </div>
+
+                    <!-- Explanation Panel (shown on correct answer) -->
+                    <div class="explanation-panel" id="explanationPanel">
+                        <div class="explanation-header">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>Did you know?</span>
+                        </div>
+                        <p class="explanation-text" id="explanationText"></p>
                     </div>
 
                     <!-- Footer Controls -->

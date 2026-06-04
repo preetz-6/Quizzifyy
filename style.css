@@ -671,6 +671,42 @@ input[type="password"]:focus {
     color: var(--color-error);
 }
 
+/* EXPLANATION PANEL */
+.explanation-panel {
+    display: none;
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 8px;
+}
+
+.explanation-panel.active {
+    display: block;
+    animation: slideIn 0.4s ease-out;
+}
+
+.explanation-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+.explanation-header i {
+    font-size: 16px;
+    color: #f59e0b;
+}
+
+.explanation-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
 /* RESULTS SCREEN STATS */
 .score-display-wrapper {
     display: flex;

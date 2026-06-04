@@ -42,6 +42,8 @@ const optionButtons = {
 };
 const answerFeedback = document.getElementById('answerFeedback');
 const nextBtn = document.getElementById('nextBtn');
+const explanationPanel = document.getElementById('explanationPanel');
+const explanationText = document.getElementById('explanationText');
 
 // Results elements
 const congratsMsg = document.getElementById('congratsMsg');
@@ -213,6 +215,8 @@ function renderActiveQuestion() {
     answerFeedback.textContent = '';
     answerFeedback.className = 'feedback-msg';
     nextBtn.style.visibility = 'hidden';
+    explanationPanel.classList.remove('active');
+    explanationText.textContent = '';
 }
 
 function renderOptionButton(btn, letter, text) {
@@ -258,6 +262,12 @@ function handleSelectOption(selectedLetter) {
         
         answerFeedback.textContent = 'Correct! Fantastic job.';
         answerFeedback.className = 'feedback-msg correct';
+        
+        // Show explanation if available
+        if (q.explanation) {
+            explanationText.textContent = q.explanation;
+            explanationPanel.classList.add('active');
+        }
     } else {
         gameState.wrongQuestions.push(q);
         

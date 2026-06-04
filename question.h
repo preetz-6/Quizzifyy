@@ -12,6 +12,7 @@ struct Question {
     char correctOption; // 'A', 'B', 'C', or 'D'
     std::string topic;
     std::string difficulty;
+    std::string explanation;
 };
 
 #endif // QUESTION_H
