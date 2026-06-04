@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzify - AI Powered Quiz</title>
+    <meta name="description" content="An interactive AI-powered quiz application built in C++ and HTML/CSS/JS.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="app-container">
+        <!-- Floating Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-brain-circuit logo-icon"></i>
+                <span class="logo-text">Quizzify<span class="logo-dot">.</span></span>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot pulsing"></span>
+                <span class="status-text">Server Online</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- SETUP SCREEN -->
+            <section id="setupScreen" class="screen active">
+                <div class="glass-card welcome-card">
+                    <div class="card-header">
+                        <h1>Test Your Knowledge</h1>
+                        <p class="subtitle">Custom, AI-generated questions powered by Google Gemini</p>
+                    </div>
+
+                    <!-- SETUP FORM -->
+                    <div id="setupTabContent" class="tab-content active">
+                        <div class="setup-form">
+                            <!-- Player Info Group -->
+                            <div class="input-group">
+                                <label for="playerName"><i class="fa-solid fa-user-astronaut"></i> Player Name</label>
+                                <input type="text" id="playerName" placeholder="Enter your name" autocomplete="off" value="Explorer">
+                            </div>
+
+                            <!-- Topic Selector Grid -->
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-book-open"></i> Select Quiz Topic</label>
+                                <div class="topic-grid">
+                                    <div class="topic-card active" data-topic="Object-Oriented Programming">
+                                        <div class="topic-icon-wrapper"><i class="fa-solid fa-cubes"></i></div>
+                                        <h3>OOP</h3>
+                                        <p>Classes, Polymorphism, Inheritance</p>
+                                    </div>
+                                    <div class="topic-card" data-topic="Sorting Algorithms">
+                                        <div class="topic-icon-wrapper"><i class="fa-solid fa-arrow-down-1-9"></i></div>
+                                        <h3>Sorting</h3>
+                                        <p>QuickSort, MergeSort, Complexity</p>
+                                    </div>
+                                    <div class="topic-card" data-topic="Tree Data Structures">
+                                        <div class="topic-icon-wrapper"><i class="fa-solid fa-network-wired"></i></div>
+                                        <h3>Trees</h3>
+                                        <p>BST, AVL Trees, Traversals</p>
+                                    </div>
+                                    <div class="topic-card" data-topic="C++ Basics">
+                                        <div class="topic-icon-wrapper"><i class="fa-solid fa-terminal"></i></div>
+                                        <h3>C++ Basics</h3>
+                                        <p>Pointers, Memory, Standard Library</p>
+                                    </div>
+                                    <div class="topic-card" data-topic="custom">
+                                        <div class="topic-icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                        <h3>Custom Topic</h3>
+                                        <p>Type any topic you desire</p>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Topic Input (Hidden by default) -->
+                                <div id="customTopicWrapper" class="custom-topic-input fade-in">
+                                    <input type="text" id="customTopicVal" placeholder="E.g., Quantum Computing, World War II, JavaScript Promises..." autocomplete="off">
+                                </div>
+                            </div>
+
+                            <!-- Difficulty Chips -->
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-gauge-high"></i> Difficulty Level</label>
+                                <div class="difficulty-selector">
+                                    <button type="button" class="diff-btn active" data-diff="Easy">Easy</button>
+                                    <button type="button" class="diff-btn" data-diff="Medium">Medium</button>
+                                    <button type="button" class="diff-btn" data-diff="Hard">Hard</button>
+                                </div>
+                            </div>
+
+                            <!-- Start Button -->
+                            <button type="button" id="startBtn" class="primary-btn">
+                                <span class="btn-text">Generate Quiz</span>
+                                <span class="btn-loader"><i class="fa-solid fa-spinner fa-spin"></i> Generating...</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- QUIZ BOARD SCREEN -->
+            <section id="quizScreen" class="screen">
+                <div class="glass-card quiz-card">
+                    <!-- Quiz Progress Header -->
+                    <div class="quiz-progress-header">
+                        <div class="info-tag" id="quizTopicTag">Topic</div>
+                        <div class="question-counter" id="questionCounter">Question 1 of 5</div>
+                        <div class="info-tag score-tag" id="liveScoreTag">Score: 0</div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="question-container">
+                        <h2 id="questionText">Question content goes here?</h2>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="options-grid" id="optionsGrid">
+                        <button class="option-btn" id="optionA" data-option="A">
+                            <span class="option-letter">A</span>
+                            <span class="option-content">Option A</span>
+                            <span class="option-feedback"><i class="fa-solid"></i></span>
+                        </button>
+                        <button class="option-btn" id="optionB" data-option="B">
+                            <span class="option-letter">B</span>
+                            <span class="option-content">Option B</span>
+                            <span class="option-feedback"><i class="fa-solid"></i></span>
+                        </button>
+                        <button class="option-btn" id="optionC" data-option="C">
+                            <span class="option-letter">C</span>
+                            <span class="option-content">Option C</span>
+                            <span class="option-feedback"><i class="fa-solid"></i></span>
+                        </button>
+                        <button class="option-btn" id="optionD" data-option="D">
+                            <span class="option-letter">D</span>
+                            <span class="option-content">Option D</span>
+                            <span class="option-feedback"><i class="fa-solid"></i></span>
+                        </button>
+                    </div>
+
+                    <!-- Footer Controls -->
+                    <div class="quiz-footer">
+                        <div class="feedback-msg" id="answerFeedback"></div>
+                        <button type="button" id="nextBtn" class="primary-btn pulse-anim" style="visibility: hidden;">
+                            <span>Next Question <i class="fa-solid fa-arrow-right"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RESULTS SCREEN -->
+            <section id="resultScreen" class="screen">
+                <div class="glass-card result-card">
+                    <div class="card-header">
+                        <h1>Quiz Completed!</h1>
+                        <p class="subtitle" id="congratsMsg">Congratulations on finishing the quiz!</p>
+                    </div>
+
+                    <!-- Circular Chart -->
+                    <div class="score-display-wrapper">
+                        <div class="score-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="circle-fill" id="scoreCircleFill" cx="50" cy="50" r="45" stroke-dasharray="282.7" stroke-dashoffset="282.7"></circle>
+                            </svg>
+                            <div class="score-text-container">
+                                <span class="score-fraction" id="scoreFraction">0/5</span>
+                                <span class="score-label" id="scorePercentage">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Stats -->
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <span class="stat-val" id="statCorrect">0</span>
+                            <span class="stat-lbl">Correct</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-val" id="statTotal">0</span>
+                            <span class="stat-lbl">Total</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-val" id="statAccuracy">0%</span>
+                            <span class="stat-lbl">Accuracy</span>
+                        </div>
+                    </div>
+
+                    <!-- Revision Round Notice -->
+                    <div id="revisionNotice" class="revision-notice-card">
+                        <div class="notice-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="notice-body">
+                            <h4>Revision Round Available!</h4>
+                            <p>You missed <span id="wrongCountText">0</span> question(s). Replay them to master the topic!</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Controls -->
+                    <div class="results-actions">
+                        <button type="button" id="revisionBtn" class="primary-btn accent-btn">
+                            <i class="fa-solid fa-rotate-left"></i> Replay Wrong Questions
+                        </button>
+                        <button type="button" id="restartGameBtn" class="primary-btn outline-btn">
+                            <i class="fa-solid fa-house"></i> Home
+                        </button>
+                    </div>
+
+                    <!-- Question Review Section -->
+                    <div class="review-section">
+                        <h3><i class="fa-solid fa-list-check"></i> Question Review</h3>
+                        <div class="review-list" id="reviewList">
+                            <!-- Populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

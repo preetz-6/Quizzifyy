@@ -1,0 +1,52 @@
+# =====================================================
+# Quizzify - .gitignore
+# =====================================================
+
+# ----- Compiled Binaries & Object Files -----
+*.exe
+*.out
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+
+# ----- Temp files generated at runtime -----
+temp_payload.json
+
+# ----- IDE & Editor Files -----
+.vscode/
+.vs/
+*.suo
+*.user
+*.sln.docstates
+.idea/
+*.swp
+*.swo
+*~
+
+# ----- OS Generated Files -----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.DS_Store?
+._*
+
+# ----- Build Directories -----
+build/
+bin/
+out/
+Debug/
+Release/
+x64/
+x86/
+
+# ----- Environment & Secrets -----
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
